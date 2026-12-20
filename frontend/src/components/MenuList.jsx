@@ -1,7 +1,7 @@
 // OWNER: Muhammad Hani
-// MenuList: menu fetch karta hai aur dishes ko DishCard mein .map() se dikhata hai.
-// Teen states zaroori hain: loading (Loader), error (ErrorBox), data (cards).
-// Pattern bilkul Lab 10 ke SkillsSection jaisa: useState + useEffect + fetch + try/catch/finally.
+// MenuList: fetches the menu and renders each dish in a DishCard with .map().
+// Three states are required: loading (Loader), error (ErrorBox), data (cards).
+// Same pattern as Lab 10's SkillsSection: useState + useEffect + fetch + try/catch/finally.
 
 import { Placeholder } from "./Placeholder";
 // import { useState, useEffect } from "react";
@@ -13,8 +13,8 @@ import { Placeholder } from "./Placeholder";
 
 export function MenuList() {
   // TODO (Hani):
-  // 1. const [dishes, setDishes] = useState([]); loading aur error states bhi
-  // 2. useEffect mein fetch(MENU_URL)
+  // 1. const [dishes, setDishes] = useState([]); plus loading and error states
+  // 2. fetch(MENU_URL) inside useEffect
   // 3. selectedCategory state + <CategoryFilter />
   // 4. dishes.filter(...).map((dish) => <DishCard key={dish.id} dish={dish} />)
   return (

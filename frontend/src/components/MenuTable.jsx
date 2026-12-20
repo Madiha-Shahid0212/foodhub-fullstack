@@ -1,10 +1,10 @@
 // OWNER: Muhammad Hani  (Assignment 2)
-// MenuTable: admin ke liye saari dishes ki table: Name, Category, Price, Available, Actions.
-// Har row par:
-//   - Edit   -> EditDishForm kholo (price + availability)  -> PUT /api/menu/:id
-//   - Delete -> window.confirm("Delete?") ke baad         -> DELETE /api/menu/:id
-// Change ke baad menu dobara fetch karo, taake table update ho.
-// Props: refreshKey  -> ye badle to menu dobara fetch karo (useEffect dependency)
+// MenuTable: admin table of all dishes: Name, Category, Price, Available, Actions.
+// On each row:
+//   - Edit   -> open EditDishForm (price + availability)   -> PUT /api/menu/:id
+//   - Delete -> after window.confirm("Delete?")            -> DELETE /api/menu/:id
+// After any change, fetch the menu again so the table updates.
+// Props: refreshKey  -> when it changes, fetch the menu again (useEffect dependency)
 
 import { Placeholder } from "./Placeholder";
 

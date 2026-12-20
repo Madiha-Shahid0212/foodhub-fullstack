@@ -1,7 +1,7 @@
 // OWNER: Syed Hussain Askari Naqvi  (Assignment 2)
 // AddDishForm: name, category (dropdown), price -> POST /api/menu
-// Validation: name khaali na ho, price > 0. Success par form reset + success message.
-// Props: onAdded()  -> dish add hone ke baad call karo, taake MenuTable refresh ho
+// Validation: name is required, price > 0. On success: reset the form + show a success message.
+// Props: onAdded()  -> call it after a dish is added so MenuTable refreshes
 
 import { useState } from "react";
 import { MENU_API } from "../api";
@@ -66,7 +66,7 @@ export function AddDishForm({ onAdded }) {
       setSuccess("Dish added!");
       onAdded();
     } catch {
-      setError("Dish add nahi ho saki. Server chal raha hai?");
+      setError("Could not add the dish. Is the server running?");
     } finally {
       setIsSubmitting(false);
     }

@@ -30,6 +30,7 @@ the props and exported names exactly as written there and remove the `Placeholde
   `hover:bg-primary-hover`, `text-success`, `bg-soft`, `font-display`, `font-script`).
   Never use default Tailwind colors like `bg-red-500` or `text-white`. Use the ready classes in the README style guide.
 - Short, simple comments above each step explaining what it does (students must explain the code in a viva)
+- ALL code comments and ALL text shown on screen (labels, buttons, messages) must be in English
 - Keep it simple: plain `useState`, `useEffect`, `useContext`, `fetch`, `.map()`, `.filter()`, `.reduce()`.
   No extra libraries, no TypeScript, no React Router, no axios.
 - Always import URLs from `../api` (`ORDERS_URL`, `MENU_API`, `ORDERS_API`) and never hard-code them.
@@ -58,7 +59,7 @@ useEffect(() => {
       }
     } catch (err) {
       if (isMounted) {
-        setError("Orders load nahi ho sake. Server check karein.");
+        setError("Could not load orders. Please check the server.");
       }
     } finally {
       if (isMounted) {
@@ -104,7 +105,7 @@ Keep the existing exports `CartProvider` and `useCart`, and keep exactly these v
   - `fetch(ORDERS_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ customer_name: name, items: cartItems.map((item) => ({ dish_id: item.id, price: item.price, quantity: 1 })), total }) })`
   - Check `response.ok`, read the JSON (the server will return `{ id }`), then `clearCart()`, clear the name, and show
     a success message `Order #${json.id} placed!` in `text-success`.
-  - On failure show "Order place nahi ho saka. Server chal raha hai?" and do NOT clear the cart. Never crash.
+  - On failure show "Could not place the order. Is the server running?" and do NOT clear the cart. Never crash.
   - Note: the backend is not ready yet, so this currently shows the error. That is expected.
 
 ### 3. AddDishForm.jsx (admin portal, Assignment 2)

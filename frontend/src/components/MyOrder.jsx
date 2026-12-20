@@ -1,9 +1,8 @@
 // OWNER: Syed Hussain Askari Naqvi
-// MyOrder: cart panel: items list (har item par Remove), "Total: Rs. X",
-// customer name input, aur Place Order button.
+// MyOrder: cart panel: list of items (Remove on each), "Total: Rs. X",
+// customer name input, and the Place Order button.
 // Place Order -> POST /api/orders  { customer_name, items, total }
-//   -> server "Order #N" wapas bhejega -> cart clear -> "Order #N placed!" dikhao.
-// (Backend se pehle: sirf message dikha kar cart clear kar do.)
+//   -> the server sends back the order id -> clear the cart -> show "Order #N placed!".
 
 import { useState } from "react";
 import { ORDERS_API } from "../api";
@@ -53,7 +52,7 @@ export function MyOrder() {
       setName("");
       setSuccess(`Order #${json.id} placed!`);
     } catch {
-      setError("Order place nahi ho saka. Server chal raha hai?");
+      setError("Could not place the order. Is the server running?");
     } finally {
       setIsSubmitting(false);
     }

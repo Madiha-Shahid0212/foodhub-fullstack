@@ -1,9 +1,9 @@
 // OWNER: Muhammad Hani
-// DishCard: ek dish ka card: naam, description, "Rs. 650", aur Add to Order button.
-// Button ke 3 states:
-//   - normal:            "Add to Order"
-//   - cart mein hai:     "Added ✓"   (disabled)
-//   - is_available false: "Sold out" (disabled)
+// DishCard: one dish card: name, description, "Rs. 650", and the Add to Order button.
+// The button has 3 states:
+//   - normal:             "Add to Order"
+//   - already in cart:    "Added ✓"   (disabled)
+//   - is_available false: "Sold out"  (disabled)
 // Props: dish  ({ id, name, category, price, description, image, is_available })
 
 import { Placeholder } from "./Placeholder";

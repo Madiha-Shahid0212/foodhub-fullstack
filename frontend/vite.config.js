@@ -6,8 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    // Jab Express server (port 4000) ban jaye, to "/api/..." wali har request
-    // React se seedha Express ko chali jayegi.
+    // Once the Express server (port 4000) is running, every "/api/..." request
+    // from React is forwarded to Express.
     proxy: {
       "/api": "http://localhost:4000",
     },

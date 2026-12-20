@@ -1,10 +1,10 @@
 // OWNER: Muhammad Hani
-// CategoryFilter: "All" + har category ka button. Jo select ho wo highlight ho.
+// CategoryFilter: an "All" button + one button per category. The selected one is highlighted.
 // Props: categories (array), selected, onSelect(category)
 
 import { Placeholder } from "./Placeholder";
 
 export function CategoryFilter({ categories, selected, onSelect }) {
-  // TODO (Hani): ["All", ...categories].map(...) se buttons banao
+  // TODO (Hani): build the buttons with ["All", ...categories].map(...)
   return <Placeholder name="CategoryFilter" owner="Hani" />;
 }

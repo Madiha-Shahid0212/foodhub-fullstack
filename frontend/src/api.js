@@ -1,18 +1,18 @@
-// Saare URLs ek jagah.
+// All URLs in one place.
 //
-// READ (GET): abhi backend nahi bana, is liye data "public" folder ki JSON files se
-// aa raha hai. Express server ready ho jaye to sirf yahan URL badalna:
+// READ (GET): the backend is not built yet, so data comes from JSON files in the
+// "public" folder. Once the Express server is ready, change only these URLs:
 //   MENU_URL   -> "/api/menu"
 //   ORDERS_URL -> "/api/orders"
 export const MENU_URL = "/menu.json";
 export const ORDERS_URL = "/orders.json";
 
-// WRITE (POST / PUT / DELETE): ye hamesha Express server par jayenge.
-// Server band ho to fetch fail hogi: us waqt friendly error message dikhana hai.
-//   POST   MENU_API            -> nayi dish
-//   PUT    MENU_API/:id        -> dish edit (price, is_available)
-//   DELETE MENU_API/:id        -> dish delete
-//   POST   ORDERS_API          -> order place
-//   PUT    ORDERS_API/:id      -> order status (bonus)
+// WRITE (POST / PUT / DELETE): these always go to the Express server.
+// If the server is down the fetch fails: show a friendly error message.
+//   POST   MENU_API            -> add a new dish
+//   PUT    MENU_API/:id        -> edit a dish (price, is_available)
+//   DELETE MENU_API/:id        -> delete a dish
+//   POST   ORDERS_API          -> place an order
+//   PUT    ORDERS_API/:id      -> update order status (bonus)
 export const MENU_API = "/api/menu";
 export const ORDERS_API = "/api/orders";

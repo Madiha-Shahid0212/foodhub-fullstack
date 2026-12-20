@@ -1,8 +1,14 @@
 // OWNER: Madiha Shahid
-// Loader: data aate waqt spinner. Poori app mein use hoga (menu, orders, dashboard).
-// Props: text (optional), jaise "Loading menu..."
+// Loader: spinner shown while data is loading. Used across the app (menu, orders, dashboard).
+// Props: text (optional), e.g. "Loading menu..."
 
 export function Loader({ text = "Loading..." }) {
-  // TODO (Madiha): ghoomta hua spinner banao (Tailwind: animate-spin)
-  return <p className="text-center text-muted py-10">{text}</p>;
+  return (
+    <div className="flex flex-col items-center justify-center py-16 gap-4">
+      {/* Round circle: thin border on 3 sides, gold on top. animate-spin rotates it. */}
+      <div className="w-10 h-10 rounded-full border-2 border-line border-t-primary animate-spin"></div>
+
+      <p className="text-sm text-muted tracking-widest uppercase">{text}</p>
+    </div>
+  );
 }

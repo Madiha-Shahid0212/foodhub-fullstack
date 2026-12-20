@@ -1,20 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap");
 @import "tailwindcss";
 
-/* ===== BRAND THEME: dark luxury (koyla + sona) =====
-   Colors ke naam unke KAAM par hain, rang par nahi. Theme badalni ho to sirf
-   yahan hex values badlo, poori app khud update ho jayegi.
+/* ===== BRAND THEME: dark luxury (charcoal + gold) =====
+   Colors are named by their ROLE, not their color. To change the theme, edit only
+   the hex values here and the whole app updates.
 
-   Tailwind mein use:
-     bg-page / bg-section / bg-surface  -> backgrounds (sab se dark se halka)
+   Usage in Tailwind:
+     bg-page / bg-section / bg-surface  -> backgrounds (darkest to lightest)
      border-line                        -> borders
      text-ink / text-muted              -> text
-     bg-primary / text-primary          -> gold: buttons, prices, headings ka accent
+     bg-primary / text-primary          -> gold: buttons, prices, heading accents
      hover:bg-primary-hover             -> gold button hover
      text-success / bg-success          -> "Available"
-     bg-soft                            -> halka gold highlight (badge, selected filter)
+     bg-soft                            -> soft gold highlight (badge, selected filter)
      font-display                       -> headings (Playfair Display)
-     font-script                        -> chhote italic labels, jaise "Straight from the coals"
+     font-script                        -> small italic labels, e.g. "Straight from the coals"
 */
 @theme {
   --color-page: #0e0d0b; /* page background (warm black) */
@@ -33,6 +33,16 @@
   --font-display: "Playfair Display", Georgia, serif;
   --font-script: "Great Vibes", cursive;
   --font-sans: "Jost", system-ui, sans-serif;
+}
+
+/* Clicking links like #menu or #my-order scrolls the page smoothly */
+html {
+  scroll-behavior: smooth;
+}
+
+/* After scrolling, keep the section heading from hiding behind the sticky Navbar */
+[id] {
+  scroll-margin-top: 6rem;
 }
 
 body {

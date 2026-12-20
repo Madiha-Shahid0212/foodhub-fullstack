@@ -1,5 +1,5 @@
 // OWNER: Muhammad Hani  (Assignment 2)
-// EditDishForm: ek dish ki price aur availability badalne ka chhota form / modal.
+// EditDishForm: small form / modal to change a dish's price and availability.
 // Props: dish, onSave(updatedDish), onCancel()
 
 import { Placeholder } from "./Placeholder";
