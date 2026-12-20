@@ -1,10 +1,26 @@
 // OWNER: Muhammad Hani
-// CategoryFilter: an "All" button + one button per category. The selected one is highlighted.
+// CategoryFilter: an "All" button plus one button per category. The selected one is highlighted.
 // Props: categories (array), selected, onSelect(category)
 
-import { Placeholder } from "./Placeholder";
-
 export function CategoryFilter({ categories, selected, onSelect }) {
-  // TODO (Hani): build the buttons with ["All", ...categories].map(...)
-  return <Placeholder name="CategoryFilter" owner="Hani" />;
+  // Put "All" first, then every category, and make a button for each
+  return (
+    <div className="flex flex-wrap gap-3 justify-center mb-10">
+      {["All", ...categories].map((category) => (
+        <button
+          key={category}
+          // On click, make this category the selected one
+          onClick={() => onSelect(category)}
+          className={
+            // Selected button is gold, the others use the outline style
+            selected === category
+              ? "bg-primary hover:bg-primary-hover text-page text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition"
+              : "border border-primary text-primary hover:bg-primary hover:text-page text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition"
+          }
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+  );
 }
