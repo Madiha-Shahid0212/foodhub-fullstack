@@ -11,28 +11,31 @@ export function CartProvider({ children }) {
   // cartItems ka har item: { id, name, price }
   const [cartItems, setCartItems] = useState([]);
 
-  // TODO (Hussain): dish ko cart mein add karo (agar pehle se na ho)
+  // Dish ko cart mein sirf ek baar add karo.
   function addToCart(dish) {
-    console.log("addToCart abhi bana nahi:", dish);
+    if (!isInCart(dish.id)) {
+      const item = { id: dish.id, name: dish.name, price: dish.price };
+      setCartItems((prev) => [...prev, item]);
+    }
   }
 
-  // TODO (Hussain): id wali dish cart se nikalo
+  // Di hui id wali dish ko cart se hatao.
   function removeFromCart(id) {
-    console.log("removeFromCart abhi bana nahi:", id);
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
   }
 
-  // TODO (Hussain): order place hone ke baad cart khaali karo
+  // Order place hone ke baad cart khaali karo.
   function clearCart() {
     setCartItems([]);
   }
 
-  // TODO (Hussain): ye dish cart mein hai ya nahi (DishCard ka "Added" state)
+  // Check karo ke dish pehle se cart mein hai ya nahi.
   function isInCart(id) {
     return cartItems.some((item) => item.id === id);
   }
 
-  // TODO (Hussain): total .reduce() se nikalo
-  const total = 0;
+  // Cart ka total aur item count nikaalo.
+  const total = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   const value = {
     cartItems,
@@ -44,6 +47,7 @@ export function CartProvider({ children }) {
     count: cartItems.length,
   };
 
+  // Cart browser memory mein rehta hai; menu aur orders MySQL mein save honge.
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
