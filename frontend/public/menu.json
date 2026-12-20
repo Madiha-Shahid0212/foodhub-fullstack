@@ -1,0 +1,13 @@
+[
+  { "id": 1, "name": "Beef Seekh Kebab", "category": "Kebabs", "price": 650, "description": "Charcoal-grilled minced beef skewers with green chilli and herbs (4 pcs).", "image": "", "is_available": true },
+  { "id": 2, "name": "Chicken Reshmi Kebab", "category": "Kebabs", "price": 590, "description": "Soft, creamy chicken kebabs grilled slow over coals (4 pcs).", "image": "", "is_available": true },
+  { "id": 3, "name": "Gola Kebab", "category": "Kebabs", "price": 620, "description": "Melt-in-mouth smoked beef gola, served with onion rings.", "image": "", "is_available": false },
+  { "id": 4, "name": "Chicken Malai Boti", "category": "Tikka & Boti", "price": 780, "description": "Boneless chicken in cream and cheese marinade, grilled till golden.", "image": "", "is_available": true },
+  { "id": 5, "name": "Chicken Tikka (Leg)", "category": "Tikka & Boti", "price": 450, "description": "Classic spicy red tikka, roasted on open flame.", "image": "", "is_available": true },
+  { "id": 6, "name": "Mutton Boti", "category": "Tikka & Boti", "price": 1150, "description": "Tender mutton cubes in yogurt and spice marinade.", "image": "", "is_available": true },
+  { "id": 7, "name": "Angaar Family Platter", "category": "BBQ Platters", "price": 3200, "description": "Seekh, malai boti, tikka and reshmi kebab with 4 naans (serves 4).", "image": "", "is_available": true },
+  { "id": 8, "name": "Mixed Grill for Two", "category": "BBQ Platters", "price": 1750, "description": "Seekh kebab, chicken tikka and malai boti with fries and raita.", "image": "", "is_available": true },
+  { "id": 9, "name": "Garlic Naan", "category": "Sides & Drinks", "price": 120, "description": "Tandoori naan brushed with garlic butter.", "image": "", "is_available": true },
+  { "id": 10, "name": "Mint Raita", "category": "Sides & Drinks", "price": 100, "description": "Cool yogurt with fresh mint and cumin.", "image": "", "is_available": true },
+  { "id": 11, "name": "Mint Margarita", "category": "Sides & Drinks", "price": 280, "description": "Fresh mint and lemon slush.", "image": "", "is_available": true }
+]

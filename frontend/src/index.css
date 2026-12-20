@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* ===== BRAND COLORS =====
+   Yahan colors badlo to poori app ka theme badal jayega.
+   Tailwind mein use: bg-ember, text-ember, bg-charcoal, text-cream, waghera */
+@theme {
+  --color-charcoal: #1c1917; /* dark background (koyla) */
+  --color-smoke: #292524; /* cards / panels */
+  --color-ember: #ea580c; /* main brand color (angaar orange) */
+  --color-flame: #f59e0b; /* highlight / hover */
+  --color-cream: #fef3c7; /* light text */
+}
+
+body {
+  @apply bg-charcoal text-cream;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
