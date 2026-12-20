@@ -4,10 +4,11 @@
 //   - Edit   -> EditDishForm kholo (price + availability)  -> PUT /api/menu/:id
 //   - Delete -> window.confirm("Delete?") ke baad         -> DELETE /api/menu/:id
 // Change ke baad menu dobara fetch karo, taake table update ho.
+// Props: refreshKey  -> ye badle to menu dobara fetch karo (useEffect dependency)
 
 import { Placeholder } from "./Placeholder";
 
-export function MenuTable() {
+export function MenuTable({ refreshKey }) {
   // TODO (Hani)
   return <Placeholder name="MenuTable (Edit / Delete)" owner="Hani" />;
 }

@@ -11,6 +11,10 @@ import { OrdersPage } from "./OrdersPage";
 export function AdminPortal() {
   const [tab, setTab] = useState("dashboard");
 
+  // AddDishForm se nayi dish add ho to refreshKey barhta hai,
+  // aur MenuTable refreshKey badalte hi menu dobara fetch kar leti hai.
+  const [refreshKey, setRefreshKey] = useState(0);
+
   const tabs = [
     { id: "dashboard", label: "Dashboard" },
     { id: "menu", label: "Menu" },
@@ -24,8 +28,10 @@ export function AdminPortal() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-2 rounded-lg ${
-              tab === t.id ? "bg-ember text-charcoal" : "bg-smoke"
+            className={`px-5 py-2 rounded-sm text-xs uppercase tracking-widest border transition ${
+              tab === t.id
+                ? "bg-primary border-primary text-page"
+                : "border-line text-muted hover:border-primary hover:text-primary"
             }`}
           >
             {t.label}
@@ -37,8 +43,8 @@ export function AdminPortal() {
 
       {tab === "menu" && (
         <>
-          <AddDishForm />
-          <MenuTable />
+          <AddDishForm onAdded={() => setRefreshKey(refreshKey + 1)} />
+          <MenuTable refreshKey={refreshKey} />
         </>
       )}
 

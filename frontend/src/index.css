@@ -1,17 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap");
 @import "tailwindcss";
 
-/* ===== BRAND COLORS =====
-   Yahan colors badlo to poori app ka theme badal jayega.
-   Tailwind mein use: bg-ember, text-ember, bg-charcoal, text-cream, waghera */
+/* ===== BRAND THEME: dark luxury (koyla + sona) =====
+   Colors ke naam unke KAAM par hain, rang par nahi. Theme badalni ho to sirf
+   yahan hex values badlo, poori app khud update ho jayegi.
+
+   Tailwind mein use:
+     bg-page / bg-section / bg-surface  -> backgrounds (sab se dark se halka)
+     border-line                        -> borders
+     text-ink / text-muted              -> text
+     bg-primary / text-primary          -> gold: buttons, prices, headings ka accent
+     hover:bg-primary-hover             -> gold button hover
+     text-success / bg-success          -> "Available"
+     bg-soft                            -> halka gold highlight (badge, selected filter)
+     font-display                       -> headings (Playfair Display)
+     font-script                        -> chhote italic labels, jaise "Straight from the coals"
+*/
 @theme {
-  --color-charcoal: #1c1917; /* dark background (koyla) */
-  --color-smoke: #292524; /* cards / panels */
-  --color-ember: #ea580c; /* main brand color (angaar orange) */
-  --color-flame: #f59e0b; /* highlight / hover */
-  --color-cream: #fef3c7; /* light text */
+  --color-page: #0e0d0b; /* page background (warm black) */
+  --color-section: #15130f; /* alternate sections */
+  --color-surface: #1c1a15; /* cards, panels */
+  --color-line: #332d22; /* borders */
+
+  --color-ink: #f3ece0; /* main text (warm off-white) */
+  --color-muted: #a39a8a; /* light text */
+
+  --color-primary: #c9a45c; /* champagne gold: main brand color */
+  --color-primary-hover: #dcbc7a; /* gold button hover */
+  --color-success: #8fa77a; /* available */
+  --color-soft: #2a2418; /* soft gold highlight */
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Jost", system-ui, sans-serif;
 }
 
 body {
-  @apply bg-charcoal text-cream;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  @apply bg-page text-ink font-sans font-light antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display font-medium;
 }

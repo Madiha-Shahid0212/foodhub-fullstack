@@ -39,6 +39,30 @@ frontend/
 Har file ke upar `OWNER:` likha hai aur `TODO` mein bataya hai ke kya banana hai.
 Jo component abhi bana nahi wo dashed box (`Placeholder`) dikhata hai.
 
+## Theme / Style guide (teeno yahi classes use karein)
+
+**Dark luxury theme:** warm black background, champagne gold (`primary`), off-white text.
+Fonts: headings Playfair Display (`font-display`), chhote italic labels Great Vibes (`font-script`), baaki text Jost.
+Colors `frontend/src/index.css` mein hain.
+
+| Cheez | Tailwind classes |
+|-------|------------------|
+| Card / panel | `bg-surface border border-line rounded-xl overflow-hidden` |
+| Main button (gold) | `bg-primary hover:bg-primary-hover text-page text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition` |
+| Outline button | `border border-primary text-primary hover:bg-primary hover:text-page text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition` |
+| Disabled (Added / Sold out) | `border border-line text-muted text-xs uppercase tracking-widest px-6 py-3 rounded-sm cursor-not-allowed` |
+| Script label (heading ke upar) | `font-script text-2xl text-primary` (misaal: "Straight from the coals") |
+| Section heading | `font-display text-4xl text-ink` |
+| Description text | `text-sm text-muted leading-relaxed` |
+| Price | `font-display text-xl text-primary` (likho: `Rs. {price}`) |
+| Chhota badge | `bg-soft text-primary text-xs px-3 py-1 rounded-sm` |
+| Available | `text-success` |
+
+Dark theme mein **food ki photos** sab se zaroori hain. Dishes ki tasveeren `frontend/public/images/` mein rakho
+aur `menu.json` mein `"image": "/images/seekh-kebab.jpg"` likho.
+
+Apni marzi ke naye colors (jaise `bg-red-500`) mat lagao, warna har banda ka section alag lagega.
+
 ## Rules
 - Har banda apni branch par kaam kare: `madiha`, `hani`, `hussain`
 - Sirf apni files edit karo; doosre ki file badalni ho to pehle pooch lo

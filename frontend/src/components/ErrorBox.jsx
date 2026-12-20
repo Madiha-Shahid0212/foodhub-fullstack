@@ -6,7 +6,7 @@
 export function ErrorBox({ message, onRetry }) {
   // TODO (Madiha): achha design (red box, icon, "Try again" button)
   return (
-    <div className="text-center text-red-400 py-10">
+    <div className="text-center text-primary bg-soft border border-line rounded-xl py-10 px-4">
       <p>Oops! {message}</p>
       {onRetry && (
         <button onClick={onRetry} className="underline mt-2">

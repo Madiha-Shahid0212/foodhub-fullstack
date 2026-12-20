@@ -5,8 +5,9 @@
 export function Footer({ restaurantName }) {
   // TODO (Madiha): address, timings, contact add karo
   return (
-    <footer className="bg-smoke text-cream/60 text-center text-sm py-4">
-      © 2026 {restaurantName}. All rights reserved.
+    <footer className="bg-section border-t border-line text-center py-10 mt-16">
+      <p className="font-display text-lg uppercase tracking-[0.25em] text-ink">{restaurantName}</p>
+      <p className="text-xs text-muted mt-2">© 2026 All rights reserved.</p>
     </footer>
   );
 }

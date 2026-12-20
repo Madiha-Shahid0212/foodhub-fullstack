@@ -4,5 +4,5 @@
 
 export function Loader({ text = "Loading..." }) {
   // TODO (Madiha): ghoomta hua spinner banao (Tailwind: animate-spin)
-  return <p className="text-center text-cream/60 py-10">{text}</p>;
+  return <p className="text-center text-muted py-10">{text}</p>;
 }
