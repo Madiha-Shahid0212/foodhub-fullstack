@@ -1,32 +1,32 @@
 // OWNER: Muhammad Hani  (Assignment 2)
-// EditDishForm: ek dish ki price aur availability badalne ka chhota form / modal.
+// EditDishForm: small form / modal to change a dish's price and availability.
 // Props: dish, onSave(updatedDish), onCancel()
 
 import { useState } from "react";
 
 export function EditDishForm({ dish, onSave, onCancel }) {
-  // Price ka local state (shuru mein dish ki current price)
+  // Local price state (starts with the dish's current price)
   const [price, setPrice] = useState(dish.price);
-  // Available checkbox ka state
+  // Local state for the Available checkbox
   const [isAvailable, setIsAvailable] = useState(dish.is_available);
   // Validation error message
   const [formError, setFormError] = useState("");
 
-  // Save button par form ki check karo aur save karo
+  // When Save is clicked, check the form and save it
   const handleSubmit = () => {
-    // Price 0 se bada hona chahiye
+    // Price must be greater than 0
     if (Number(price) <= 0) {
-      setFormError("Price 0 se zyada hona chahiye.");
+      setFormError("Price must be greater than zero.");
       return;
     }
 
-    // Sab theek hai: updated dish parent ko bhejo
+    // All good: send the updated dish to the parent component
     onSave({ ...dish, price: Number(price), is_available: isAvailable });
   };
 
   return (
     <div className="bg-surface border border-line rounded-xl p-6">
-      {/* Dish ka naam heading mein */}
+      {/* Dish name in the heading */}
       <h3 className="font-display text-2xl text-ink mb-5">Edit: {dish.name}</h3>
 
       {/* Price input */}
@@ -37,7 +37,7 @@ export function EditDishForm({ dish, onSave, onCancel }) {
         type="number"
         min="1"
         value={price}
-        // Jaise likhein, state update ho
+        // Update the state as the user types
         onChange={(e) => {
           setPrice(e.target.value);
           setFormError("");
@@ -56,10 +56,10 @@ export function EditDishForm({ dish, onSave, onCancel }) {
         Available
       </label>
 
-      {/* Validation error, agar ho */}
+      {/* Validation error, if any */}
       {formError && <p className="text-sm text-primary mb-4">{formError}</p>}
 
-      {/* Save aur Cancel buttons */}
+      {/* Save and Cancel buttons */}
       <div className="flex gap-3">
         <button
           onClick={handleSubmit}

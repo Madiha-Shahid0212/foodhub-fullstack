@@ -1,28 +1,28 @@
 // OWNER: Muhammad Hani
-// DishCard: ek dish ka card: naam, description, "Rs. 650", aur Add to Order button.
-// Button ke 3 states:
-//   - normal:            "Add to Order"
-//   - cart mein hai:     "Added ✓"   (disabled)
-//   - is_available false: "Sold out" (disabled)
+// DishCard: one dish card: name, description, "Rs. 650", and the Add to Order button.
+// The button has 3 states:
+//   - normal:             "Add to Order"
+//   - already in cart:    "Added ✓"   (disabled)
+//   - is_available false: "Sold out"  (disabled)
 // Props: dish  ({ id, name, category, price, description, image, is_available })
 
 import { useCart } from "../context/CartContext";
 
 export function DishCard({ dish }) {
-  // CartContext se add function aur "cart mein hai?" check lo
+  // Get the add function and the "is it in the cart?" check from CartContext
   const { addToCart, isInCart } = useCart();
 
-  // Dish cart mein hai to true
+  // True if this dish is already in the cart
   const inCart = isInCart(dish.id);
 
   return (
     <div
-      // Sold out ho to card halka faded dikhao
+      // If the dish is sold out, show the card slightly faded
       className={`bg-surface border border-line rounded-xl overflow-hidden hover:border-primary transition ${
         !dish.is_available ? "opacity-60" : ""
       }`}
     >
-      {/* Image area: image ho to photo, warna pehla harf placeholder */}
+      {/* Image area: show the photo, or the first letter if there is no image */}
       {dish.image ? (
         <img src={dish.image} alt={dish.name} className="w-full h-48 object-cover" />
       ) : (
@@ -35,17 +35,17 @@ export function DishCard({ dish }) {
         {/* Category badge */}
         <span className="bg-soft text-primary text-xs px-3 py-1 rounded-sm">{dish.category}</span>
 
-        {/* Dish ka naam */}
+        {/* Dish name */}
         <h3 className="font-display text-xl text-ink mt-3">{dish.name}</h3>
 
-        {/* Chhoti description */}
+        {/* Short description */}
         <p className="text-sm text-muted leading-relaxed mt-2">{dish.description}</p>
 
         <div className="flex items-center justify-between mt-5">
-          {/* Price gold mein */}
+          {/* Price in gold */}
           <span className="font-display text-xl text-primary">Rs. {dish.price}</span>
 
-          {/* Button: 3 states mein se ek */}
+          {/* Button: show one of the 3 states */}
           {!dish.is_available ? (
             <button
               disabled
@@ -62,7 +62,7 @@ export function DishCard({ dish }) {
             </button>
           ) : (
             <button
-              // Click par dish cart mein daalo
+              // On click, add this dish to the cart
               onClick={() => addToCart(dish)}
               className="bg-primary hover:bg-primary-hover text-page text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition"
             >

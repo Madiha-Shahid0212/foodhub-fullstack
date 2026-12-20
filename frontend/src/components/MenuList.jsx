@@ -1,7 +1,7 @@
 // OWNER: Muhammad Hani
-// MenuList: menu fetch karta hai aur dishes ko DishCard mein .map() se dikhata hai.
-// Teen states zaroori hain: loading (Loader), error (ErrorBox), data (cards).
-// Pattern bilkul Lab 10 ke SkillsSection jaisa: useState + useEffect + fetch + try/catch/finally.
+// MenuList: fetches the menu and shows each dish with DishCard using .map().
+// Three states matter: loading (Loader), error (ErrorBox), and data (cards).
+// Same pattern as the Lab 10 SkillsSection: useState + useEffect + fetch + try/catch/finally.
 
 import { useState, useEffect } from "react";
 import { MENU_URL } from "../api";
@@ -12,31 +12,31 @@ import { CategoryFilter } from "./CategoryFilter";
 import { DishCard } from "./DishCard";
 
 export function MenuList() {
-  // Menu ki dishes yahan aayengi (shuru mein khaali list)
+  // The dishes from the menu (empty list at first)
   const [dishes, setDishes] = useState([]);
-  // Jab tak data nahi aata loading true rahega
+  // Stays true until the data arrives
   const [loading, setLoading] = useState(true);
-  // Agar fetch fail ho to error message
+  // Error message if the fetch fails
   const [error, setError] = useState(null);
-  // Konsi category select hai (shuru mein "All")
+  // Currently selected category ("All" at first)
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  // Component load hote hi menu fetch karo
+  // Fetch the menu as soon as the component loads
   useEffect(() => {
-    // Component band ho jaye to state update na ho (memory leak se bachao)
+    // Stop state updates if the component is removed (prevents memory leaks)
     let isMounted = true;
 
     const fetchMenu = async () => {
       try {
-        // Menu file/server se mangwao
+        // Get the menu from the file/server
         const response = await fetch(MENU_URL);
 
-        // Agar server ne error diya to error throw karo
+        // If the server returned an error, throw it
         if (!response.ok) {
           throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        // JSON ko JavaScript array mein badlo
+        // Convert the JSON into a JavaScript array
         const json = await response.json();
 
         if (isMounted) {
@@ -44,10 +44,10 @@ export function MenuList() {
         }
       } catch {
         if (isMounted) {
-          setError("Menu load nahi ho saka. Server check karein.");
+          setError("Could not load the menu. Please check the server.");
         }
       } finally {
-        // Chahe kamyab ho ya fail, loading khatam
+        // Loading is finished whether the fetch worked or failed
         if (isMounted) {
           setLoading(false);
         }
@@ -56,13 +56,13 @@ export function MenuList() {
 
     fetchMenu();
 
-    // Cleanup: component chala jaye to isMounted false
+    // Cleanup: when the component is removed, set isMounted to false
     return () => {
       isMounted = false;
     };
   }, []);
 
-  // Selected category ke hisaab se dishes chhano ("All" ho to sab)
+  // Filter the dishes by the selected category ("All" shows everything)
   const filteredDishes =
     selectedCategory === "All"
       ? dishes
@@ -70,20 +70,22 @@ export function MenuList() {
 
   return (
     <section id="menu" className="scroll-mt-8">
-      {/* Section header: script label, heading, muted line */}
+      {/* Section header: script label, heading, and muted subtitle */}
       <div className="text-center mb-8">
         <p className="font-script text-2xl text-primary">Straight from the coals</p>
         <h2 className="font-display text-4xl text-ink mt-1">Our Menu</h2>
-        <p className="text-sm text-muted mt-2">Har dish taaza, dheemi aanch par pakayi hui.</p>
+        <p className="text-sm text-muted mt-2">
+          Every dish fresh, slow-cooked over live charcoal.
+        </p>
       </div>
 
-      {/* Loading ke doran spinner */}
+      {/* Show the spinner while loading */}
       {loading && <Loader text="Loading menu..." />}
 
-      {/* Error aaye to friendly box */}
+      {/* Show a friendly error box if something failed */}
       {error && <ErrorBox message={error} />}
 
-      {/* Data sirf tab dikhao jab loading khatam ho aur error na ho */}
+      {/* Show the data only when loading is done and there is no error */}
       {!loading && !error && (
         <>
           {/* Category buttons */}
@@ -93,7 +95,7 @@ export function MenuList() {
             onSelect={setSelectedCategory}
           />
 
-          {/* Dishes ka grid, ya agar kuch na mile to message */}
+          {/* Dish grid, or a message if nothing matches the filter */}
           {filteredDishes.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
               {filteredDishes.map((dish) => (

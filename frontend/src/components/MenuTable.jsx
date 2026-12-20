@@ -1,10 +1,10 @@
 // OWNER: Muhammad Hani  (Assignment 2)
-// MenuTable: admin ke liye saari dishes ki table: Name, Category, Price, Available, Actions.
-// Har row par:
-//   - Edit   -> EditDishForm kholo (price + availability)  -> PUT /api/menu/:id
-//   - Delete -> window.confirm("Delete?") ke baad         -> DELETE /api/menu/:id
-// Change ke baad menu dobara fetch karo, taake table update ho.
-// Props: refreshKey  -> ye badle to menu dobara fetch karo (useEffect dependency)
+// MenuTable: admin table of all dishes: Name, Category, Price, Status, Actions.
+// On each row:
+//   - Edit   -> open EditDishForm (price + availability)   -> PUT /api/menu/:id
+//   - Delete -> after window.confirm("Delete?")            -> DELETE /api/menu/:id
+// After any change, fetch the menu again so the table updates.
+// Props: refreshKey  -> when it changes, fetch the menu again (useEffect dependency)
 
 import { useState, useEffect } from "react";
 import { MENU_URL, MENU_API } from "../api";
@@ -13,24 +13,28 @@ import { ErrorBox } from "./ErrorBox";
 import { EditDishForm } from "./EditDishForm";
 
 export function MenuTable({ refreshKey }) {
-  // Dishes ki list
+  // List of dishes
   const [dishes, setDishes] = useState([]);
   // Loading state
   const [loading, setLoading] = useState(true);
-  // Fetch ka error
+  // Fetch error
   const [error, setError] = useState(null);
-  // Edit/Delete ke baad table dobara fetch karne ke liye counter
+  // Counter: increase it after edit/delete to fetch the table again
   const [reload, setReload] = useState(0);
-  // Jis dish ko edit karna hai (null ho to form band)
+  // The dish being edited (null means the form is closed)
   const [editingDish, setEditingDish] = useState(null);
-  // Edit/Delete ka error (table ke upar dikhane ke liye)
+  // Edit/Delete error (shown above the table)
   const [actionError, setActionError] = useState("");
 
-  // Menu fetch karo; refreshKey ya reload badle to dobara
+  // Fetch the menu; run again when refreshKey or reload changes
   useEffect(() => {
     let isMounted = true;
 
     const fetchMenu = async () => {
+      // Clear the old error and show loading again before each fetch
+      setError(null);
+      setLoading(true);
+
       try {
         const response = await fetch(MENU_URL);
 
@@ -45,7 +49,7 @@ export function MenuTable({ refreshKey }) {
         }
       } catch {
         if (isMounted) {
-          setError("Menu load nahi ho saka. Server check karein.");
+          setError("Could not load the menu. Please check the server.");
         }
       } finally {
         if (isMounted) {
@@ -61,15 +65,15 @@ export function MenuTable({ refreshKey }) {
     };
   }, [refreshKey, reload]);
 
-  // Delete: pehle confirm, phir server se delete
+  // Delete: ask for confirmation first, then send the DELETE request
   const handleDelete = async (dish) => {
-    // User ne cancel kiya to kuch na karo
+    // If the user clicks Cancel, do nothing
     if (!window.confirm(`Delete "${dish.name}"?`)) {
       return;
     }
 
     try {
-      // Server ko DELETE request bhejo
+      // Send the DELETE request to the server
       const response = await fetch(`${MENU_API}/${dish.id}`, { method: "DELETE" });
 
       if (!response.ok) {
@@ -77,14 +81,14 @@ export function MenuTable({ refreshKey }) {
       }
 
       setActionError("");
-      // Table dobara fetch karne ke liye counter barhao
+      // Increase the counter so the table is fetched again
       setReload(reload + 1);
     } catch {
-      setActionError("Delete nahi ho saka. Server chal raha hai?");
+      setActionError("Could not delete the dish. Is the server running?");
     }
   };
 
-  // Edit form se save hone par: server ko PUT request
+  // Save from the edit form: send the PUT request to the server
   const handleSave = async (updated) => {
     try {
       const response = await fetch(`${MENU_API}/${updated.id}`, {
@@ -97,27 +101,27 @@ export function MenuTable({ refreshKey }) {
         throw new Error(`HTTP Error: ${response.status}`);
       }
 
-      // Form band karo, table refresh karo
+      // Close the form and refresh the table
       setEditingDish(null);
       setActionError("");
       setReload(reload + 1);
     } catch {
-      setActionError("Update nahi ho saka. Server chal raha hai?");
+      setActionError("Could not update the dish. Is the server running?");
     }
   };
 
   return (
     <div className="mt-8">
-      {/* Loading */}
+      {/* Loading spinner */}
       {loading && <Loader text="Loading menu..." />}
 
       {/* Fetch error */}
       {error && <ErrorBox message={error} />}
 
-      {/* Edit/Delete ka error */}
+      {/* Edit/Delete error */}
       {actionError && <p className="text-sm text-primary mb-4">{actionError}</p>}
 
-      {/* Edit form: sirf tab jab koi dish edit ke liye chuni ho */}
+      {/* Edit form: show only when a dish has been chosen for editing */}
       {editingDish && (
         <div className="mb-6">
           <EditDishForm
@@ -128,7 +132,7 @@ export function MenuTable({ refreshKey }) {
         </div>
       )}
 
-      {/* Table: sirf tab jab loading khatam ho aur error na ho */}
+      {/* Table: show only when loading is done and there is no error */}
       {!loading && !error && (
         <div className="bg-surface border border-line rounded-xl overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -156,14 +160,14 @@ export function MenuTable({ refreshKey }) {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
-                      {/* Edit: form kholo */}
+                      {/* Edit: open the form */}
                       <button
                         onClick={() => setEditingDish(dish)}
                         className="border border-primary text-primary hover:bg-primary hover:text-page text-xs uppercase tracking-widest px-4 py-2 rounded-sm transition"
                       >
                         Edit
                       </button>
-                      {/* Delete: confirm ke baad */}
+                      {/* Delete: after confirmation */}
                       <button
                         onClick={() => handleDelete(dish)}
                         className="border border-line text-muted hover:border-primary hover:text-primary text-xs uppercase tracking-widest px-4 py-2 rounded-sm transition"
