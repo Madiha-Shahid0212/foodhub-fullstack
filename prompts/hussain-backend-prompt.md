@@ -1,12 +1,12 @@
 # Backend prompt for Syed Hussain Askari Naqvi (Orders)
 
-Copy everything below into Copilot Chat / Claude. Pull `main` first (it has server/server.js and server/db.js) and work on your branch `hussain`.
+Copy everything below into Copilot Chat / Claude. Pull `main` first (it has server/server.js and server/db.js). You push directly to `main`: run `git pull` before you start and again before every push.
 
 ---
 
 I'm working on a group project: a food ordering app "Angaar BBQ & Grill".
 Frontend: React (in frontend/). Database: MySQL "foodhub" (script in database/database.sql).
-We are building the backend with Node.js + Express in the server/ folder. My branch is `hussain`.
+We are building the backend with Node.js + Express in the server/ folder. I push directly to `main` (always `git pull` first).
 
 ## My file (edit ONLY this)
 - server/routes/orders.js  (it already exists as an empty router with OWNER and TODO notes)

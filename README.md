@@ -82,7 +82,7 @@ aur `menu.json` mein `"image": "/images/seekh-kebab.jpg"` likho.
 Apni marzi ke naye colors (jaise `bg-red-500`) mat lagao, warna har banda ka section alag lagega.
 
 ## Rules
-- Har banda apni branch par kaam kare: `madiha`, `hani`, `hussain`
+- Teeno seedha `main` par push karte hain. **Har dafa kaam shuru karne se pehle aur push karne se pehle `git pull` karo**, warna push reject ho jayega.
 - Sirf apni files edit karo; doosre ki file badalni ho to pehle pooch lo
 - Code style class labs jaisa: `export function Name()`, Tailwind classes, double quotes, semicolons
 - **Hussain sab se pehle CartContext mukammal kare**, kyunke DishCard aur Navbar isi par chalte hain
