@@ -1,17 +1,17 @@
 // OWNER: Syed Hussain Askari Naqvi
-// CartContext: cart ka data poori app mein share karta hai (Navbar badge,
-// DishCard ka Add button, MyOrder panel sab isi se cart lete hain).
-// Cart sirf browser ki memory mein hai: page refresh karo to khaali ho jata hai.
+// CartContext: shares the cart across the whole app (the Navbar badge,
+// the DishCard Add button and the MyOrder panel all read the cart from here).
+// The cart lives only in browser memory: refreshing the page empties it.
 
 import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
-  // cartItems ka har item: { id, name, price }
+  // Each cart item: { id, name, price }
   const [cartItems, setCartItems] = useState([]);
 
-  // Dish ko cart mein sirf ek baar add karo.
+  // Add a dish to the cart only once.
   function addToCart(dish) {
     if (!isInCart(dish.id)) {
       const item = { id: dish.id, name: dish.name, price: dish.price };
@@ -19,22 +19,22 @@ export function CartProvider({ children }) {
     }
   }
 
-  // Di hui id wali dish ko cart se hatao.
+  // Remove the dish with the given id from the cart.
   function removeFromCart(id) {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   }
 
-  // Order place hone ke baad cart khaali karo.
+  // Empty the cart after an order is placed.
   function clearCart() {
     setCartItems([]);
   }
 
-  // Check karo ke dish pehle se cart mein hai ya nahi.
+  // Check whether the dish is already in the cart.
   function isInCart(id) {
     return cartItems.some((item) => item.id === id);
   }
 
-  // Cart ka total aur item count nikaalo.
+  // Work out the cart total (and the item count below).
   const total = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   const value = {
@@ -47,11 +47,11 @@ export function CartProvider({ children }) {
     count: cartItems.length,
   };
 
-  // Cart browser memory mein rehta hai; menu aur orders MySQL mein save honge.
+  // The cart lives in browser memory; the menu and orders are saved in MySQL.
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-// Kisi bhi component mein: const { cartItems, addToCart } = useCart();
+// In any component: const { cartItems, addToCart } = useCart();
 export function useCart() {
   return useContext(CartContext);
 }

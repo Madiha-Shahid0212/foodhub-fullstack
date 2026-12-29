@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { CartProvider } from "./context/CartContext";
 
-// CartProvider poori app ko wrap karta hai, taake har component cart use kar sake.
+// CartProvider wraps the whole app so every component can use the cart.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>

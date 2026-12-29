@@ -1,6 +1,6 @@
 // OWNER: Syed Hussain Askari Naqvi  (Assignment 2)
-// OrdersPage: har order: Order #id, customer name, date, dishes ki list, total bill.
-// Newest order sab se upar. Data: ORDERS_URL (src/api.js). Loader + ErrorBox use karna.
+// OrdersPage: every order: Order #id, customer name, date, list of dishes, total bill.
+// Newest order first. Data: ORDERS_URL (src/api.js). Uses Loader + ErrorBox.
 // BONUS: status chip (pending = yellow, delivered = green) + toggle button (PUT).
 
 import { useEffect, useState } from "react";
@@ -34,7 +34,7 @@ export function OrdersPage() {
         }
       } catch {
         if (isMounted) {
-          setError("Orders load nahi ho sake. Server check karein.");
+          setError("Could not load orders. Please check the server.");
         }
       } finally {
         if (isMounted) {
@@ -73,7 +73,7 @@ export function OrdersPage() {
     } catch {
       setStatusError({
         id: order.id,
-        message: "Status update nahi ho saka. Server check karein.",
+        message: "Could not update the status. Please check the server.",
       });
     } finally {
       setUpdatingOrderId(null);

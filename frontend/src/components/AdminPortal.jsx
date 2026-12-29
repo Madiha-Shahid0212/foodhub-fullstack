@@ -1,5 +1,5 @@
 // OWNER: Madiha Shahid (layout)
-// AdminPortal: restaurant owner wali screen (Assignment 2).
+// AdminPortal: the restaurant owner's screen (Assignment 2).
 // Tabs: Dashboard / Menu / Orders
 
 import { useState } from "react";
@@ -11,8 +11,8 @@ import { OrdersPage } from "./OrdersPage";
 export function AdminPortal() {
   const [tab, setTab] = useState("dashboard");
 
-  // AddDishForm se nayi dish add ho to refreshKey barhta hai,
-  // aur MenuTable refreshKey badalte hi menu dobara fetch kar leti hai.
+  // When AddDishForm adds a new dish, refreshKey goes up,
+  // and MenuTable fetches the menu again whenever refreshKey changes.
   const [refreshKey, setRefreshKey] = useState(0);
 
   const tabs = [

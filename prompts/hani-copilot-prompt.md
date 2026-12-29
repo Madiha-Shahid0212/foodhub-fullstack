@@ -30,6 +30,7 @@ the props exactly as written there and remove the `Placeholder` import once the 
   `hover:bg-primary-hover`, `text-success`, `bg-soft`, `font-display`, `font-script`).
   Never use default Tailwind colors like `bg-red-500` or `text-white`. Use the ready classes in the README style guide.
 - Short, simple comments above each step explaining what it does (students must explain the code in a viva)
+- ALL code comments and ALL text shown on screen (labels, buttons, messages) must be in English
 - Keep it simple: plain `useState`, `useEffect`, `fetch`, `.map()`, `.filter()`. No extra libraries,
   no TypeScript, no React Router, no axios.
 - Data fetching MUST follow this exact pattern from our lab:
@@ -57,7 +58,7 @@ useEffect(() => {
       }
     } catch (err) {
       if (isMounted) {
-        setError("Menu load nahi ho saka. Server check karein.");
+        setError("Could not load the menu. Please check the server.");
       }
     } finally {
       if (isMounted) {
@@ -118,7 +119,7 @@ Categories come from `restaurant.categories` in `src/data/restaurant.js`.
 - Each row has an Edit button (outline) and a Delete button.
 - Delete: `if (window.confirm(\`Delete "${dish.name}"?\`))` then `fetch(\`${MENU_API}/${dish.id}\`, { method: "DELETE" })`,
   check `response.ok`, then bump `reload`. On failure show an inline error message such as
-  "Delete nahi ho saka. Server chal raha hai?". Never crash.
+  "Could not delete the dish. Is the server running?". Never crash.
 - Edit: `editingDish` state. When it is set, render `<EditDishForm dish={editingDish} onSave={handleSave} onCancel={() => setEditingDish(null)} />`
 - `handleSave(updated)`: `fetch(\`${MENU_API}/${updated.id}\`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ price: updated.price, is_available: updated.is_available }) })`,
   check `response.ok`, close the form, bump `reload`. Show an inline error on failure.

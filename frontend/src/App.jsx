@@ -6,7 +6,7 @@ import { AdminPortal } from "./components/AdminPortal";
 import { restaurant } from "./data/restaurant";
 
 function App() {
-  // false = User portal, true = Admin portal (Navbar ka toggle button isay badalta hai)
+  // false = User portal, true = Admin portal (the Navbar toggle button switches it)
   const [isAdmin, setIsAdmin] = useState(false);
 
   return (
@@ -21,7 +21,7 @@ function App() {
         {isAdmin ? <AdminPortal /> : <UserPortal />}
       </main>
 
-      <Footer restaurantName={restaurant.name} />
+      <Footer restaurant={restaurant} />
     </div>
   );
 }
