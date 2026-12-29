@@ -1,11 +1,11 @@
 // All URLs in one place.
 //
-// READ (GET):
-//   MENU_URL   -> the Express server (menu comes from MySQL).
-//   ORDERS_URL -> still a JSON file in "public" because GET /api/orders is not built yet.
-//                 Once Hussain's orders route works, change it to "/api/orders".
+// READ (GET): both come from the Express server, which reads MySQL.
+//   MENU_URL   -> all dishes
+//   ORDERS_URL -> all orders (newest first, with dish names)
+// (public/menu.json and public/orders.json are only old mock data and are no longer used.)
 export const MENU_URL = "/api/menu";
-export const ORDERS_URL = "/orders.json";
+export const ORDERS_URL = "/api/orders";
 
 // WRITE (POST / PUT / DELETE): these always go to the Express server.
 // If the server is down the fetch fails: show a friendly error message.
