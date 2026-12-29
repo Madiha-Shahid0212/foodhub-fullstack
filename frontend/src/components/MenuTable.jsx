@@ -124,7 +124,9 @@ export function MenuTable({ refreshKey }) {
       {/* Edit form: show only when a dish has been chosen for editing */}
       {editingDish && (
         <div className="mb-6">
+          {/* key: a different dish gets a fresh form, not the old dish's values */}
           <EditDishForm
+            key={editingDish.id}
             dish={editingDish}
             onSave={handleSave}
             onCancel={() => setEditingDish(null)}
