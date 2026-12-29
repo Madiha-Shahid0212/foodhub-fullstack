@@ -12,6 +12,24 @@ npm run dev
 ```
 Browser mein `http://localhost:5173` kholo.
 
+## Chalane ka tareeqa (backend: Node.js + Express + MySQL)
+
+1. XAMPP Control Panel kholo aur **MySQL** ko Start karo
+2. Database ek dafa banao (project folder se):
+   `cmd /c "C:\xampp\mysql\bin\mysql.exe -u root < database\database.sql"`
+   (ye file dobara chalane se saare orders mit jate hain)
+3. Server chalao:
+   ```
+   cd server
+   npm install
+   npm start
+   ```
+4. Browser mein `http://localhost:4000/api/menu` kholo: dishes JSON mein dikhni chahiyen
+5. Frontend alag terminal mein chalao (`cd frontend`, `npm run dev`). Server aur frontend dono saath chalne chahiyen.
+
+Server files: `server/server.js` + `db.js` (Madiha), `routes/menu.js` (Madiha),
+`routes/menuAdmin.js` (Hani), `routes/orders.js` (Hussain). Prompts: `prompts/*-backend-prompt.md`.
+
 ## Folder structure
 
 ```
