@@ -1,10 +1,10 @@
 // All URLs in one place.
 //
-// READ (GET): the backend is not built yet, so data comes from JSON files in the
-// "public" folder. Once the Express server is ready, change only these URLs:
-//   MENU_URL   -> "/api/menu"
-//   ORDERS_URL -> "/api/orders"
-export const MENU_URL = "/menu.json";
+// READ (GET):
+//   MENU_URL   -> the Express server (menu comes from MySQL).
+//   ORDERS_URL -> still a JSON file in "public" because GET /api/orders is not built yet.
+//                 Once Hussain's orders route works, change it to "/api/orders".
+export const MENU_URL = "/api/menu";
 export const ORDERS_URL = "/orders.json";
 
 // WRITE (POST / PUT / DELETE): these always go to the Express server.

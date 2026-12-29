@@ -12,6 +12,24 @@ npm run dev
 ```
 Browser mein `http://localhost:5173` kholo.
 
+## Chalane ka tareeqa (backend: Node.js + Express + MySQL)
+
+1. XAMPP Control Panel kholo aur **MySQL** ko Start karo
+2. Database ek dafa banao (project folder se):
+   `cmd /c "C:\xampp\mysql\bin\mysql.exe -u root < database\database.sql"`
+   (ye file dobara chalane se saare orders mit jate hain)
+3. Server chalao:
+   ```
+   cd server
+   npm install
+   npm start
+   ```
+4. Browser mein `http://localhost:4000/api/menu` kholo: dishes JSON mein dikhni chahiyen
+5. Frontend alag terminal mein chalao (`cd frontend`, `npm run dev`). Server aur frontend dono saath chalne chahiyen.
+
+Server files: `server/server.js` + `db.js` (Madiha), `routes/menu.js` (Madiha),
+`routes/menuAdmin.js` (Hani), `routes/orders.js` (Hussain). Prompts: `prompts/*-backend-prompt.md`.
+
 ## Folder structure
 
 ```
@@ -64,7 +82,7 @@ aur `menu.json` mein `"image": "/images/seekh-kebab.jpg"` likho.
 Apni marzi ke naye colors (jaise `bg-red-500`) mat lagao, warna har banda ka section alag lagega.
 
 ## Rules
-- Har banda apni branch par kaam kare: `madiha`, `hani`, `hussain`
+- Teeno seedha `main` par push karte hain. **Har dafa kaam shuru karne se pehle aur push karne se pehle `git pull` karo**, warna push reject ho jayega.
 - Sirf apni files edit karo; doosre ki file badalni ho to pehle pooch lo
 - Code style class labs jaisa: `export function Name()`, Tailwind classes, double quotes, semicolons
 - **Hussain sab se pehle CartContext mukammal kare**, kyunke DishCard aur Navbar isi par chalte hain
