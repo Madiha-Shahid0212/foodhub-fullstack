@@ -8,10 +8,13 @@ const mysql = require("mysql2");
 // opening a new connection for every request.
 const pool = mysql
   .createPool({
-    host: "localhost",
-    user: "root", // XAMPP default user
-    password: "", // XAMPP default: no password
-    database: "foodhub",
+    // Defaults = local XAMPP. On a hosting site, set the DB_* environment variables.
+    host: process.env.DB_HOST || "localhost",
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || "root", // XAMPP default user
+    password: process.env.DB_PASSWORD || "", // XAMPP default: no password
+    database: process.env.DB_NAME || "foodhub",
+    ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined,
     waitForConnections: true,
     connectionLimit: 10,
   })

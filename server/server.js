@@ -6,7 +6,7 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000; // hosting sites set PORT themselves
 
 // ---------- Middleware (runs on every request, before the routes) ----------
 // Allow the React app to call this server from the browser.
